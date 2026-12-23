@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeamTrack – Group Project Workspace</title>
+<script>(function(){var t=localStorage.getItem('tt_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f4f9e9;--card:#ffffff;--tx:#041122;--mu:#4d6170;--bd:#d6e6c4;--pr:#259073;--prx:#176650;--prt:#E6F99D;--onpr:#041122;--ok:#259073;--okt:#dff5e1;--wa:#6b5b00;--wat:#E6F99D;--er:#c0392b;--ert:#fde8e4;--c-done:#259073;--c-open:#9fb3c8;--c-over:#c0392b}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#041122;--card:#0a1b32;--tx:#eaf5e0;--mu:#93aaa6;--bd:#16324a;--pr:#259073;--prx:#7FDA89;--prt:#0f3a3c;--onpr:#041122;--ok:#7FDA89;--okt:#0f3330;--wa:#E6F99D;--wat:#2b3510;--er:#ff8a7a;--ert:#3d1d1a;--c-done:#7FDA89;--c-open:#55718d;--c-over:#ff8a7a}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#041122;--card:#0a1b32;--tx:#eaf5e0;--mu:#93aaa6;--bd:#16324a;--pr:#259073;--prx:#7FDA89;--prt:#0f3a3c;--onpr:#041122;--ok:#7FDA89;--okt:#0f3330;--wa:#E6F99D;--wat:#2b3510;--er:#ff8a7a;--ert:#3d1d1a;--c-done:#7FDA89;--c-open:#55718d;--c-over:#ff8a7a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--prx)}
+header{position:sticky;top:0;z-index:5;background:#041122;border-bottom:1px solid #123552}
+.bar{max-width:1100px;margin:auto;padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:700;font-size:18px;display:flex;gap:8px;align-items:center;cursor:pointer;color:#E6F99D}
+.logo i{width:28px;height:28px;border-radius:8px;background:#7FDA89;display:grid;place-items:center;color:#041122;font-style:normal;font-size:15px}
+nav{display:flex;gap:4px}
+nav button{border:0;background:none;color:#a9c4bd;padding:8px 14px;border-radius:8px;font:inherit;font-weight:500;cursor:pointer}
+nav button:hover{color:#E6F99D}
+nav button.on{background:#259073;color:#041122;font-weight:600}
+.sp{flex:1}
+.who{font-size:12.5px;color:#a9c4bd;display:flex;gap:10px;align-items:center;line-height:1.3}
+.who b{color:#E6F99D}
+header .av{background:#7FDA89;color:#041122}
+header .btn{background:transparent;color:#E6F99D;border-color:#2c5a66}
+header .btn:hover{border-color:#7FDA89}
+select,input[type=text],input[type=password],input[type=date],textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;width:100%}
+select{width:auto}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pr);outline-offset:1px;border-color:transparent}
+main{max-width:1100px;margin:auto;padding:24px 20px 60px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--mu);margin:0 0 18px}
+.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:8px;font:inherit;font-weight:500;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--pr)}
+.btn.p{background:var(--pr);border-color:var(--pr);color:var(--onpr);font-weight:600}
+.btn.p:hover{background:#2aa383;border-color:#2aa383}
+.btn.s{padding:4px 10px;font-size:13px}
+.btn.r{color:var(--er)}
+.back{display:inline-flex;align-items:center;gap:6px;flex:none}
+.head-l{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.prog{height:8px;background:var(--bd);border-radius:99px;overflow:hidden;min-width:100px;flex:1}
+.prog b{display:block;height:100%;background:linear-gradient(90deg,#259073,#7FDA89);border-radius:99px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(4,17,34,.05)}
+.card.h{cursor:pointer;margin:0}
+.card.h:hover{border-color:var(--pr);box-shadow:0 6px 18px rgba(37,144,115,.18)}
+.note{font-size:13px;color:var(--mu)}
+.tag{padding:2px 8px;border-radius:99px;background:var(--prt);color:var(--prx);font-weight:600;font-size:12px;white-space:nowrap;text-decoration:none}
+.tag.l{background:var(--ert);color:var(--er)}
+.tag.ok{background:var(--okt);color:var(--ok)}
+.av{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:10px;font-weight:700;color:var(--onpr);background:var(--pr);flex:none}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--bd);margin-bottom:18px}
+.tabs button{border:0;background:none;color:var(--mu);padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--prx);border-color:var(--pr)}
+.stepper{display:flex;gap:6px;overflow-x:auto;margin-bottom:18px;padding-bottom:4px}
+.st{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:6px 14px 6px 6px;white-space:nowrap;font-size:13.5px}
+.st i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;background:var(--bd);color:var(--mu)}
+.st.d i{background:var(--ok);color:var(--onpr)}
+.st.c{border-color:var(--pr)}
+.st.c i{background:var(--pr);color:var(--onpr)}
+.t{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--bd)}
+.t input{width:20px;height:20px;accent-color:var(--ok);cursor:pointer;flex:none}
+.t input:disabled{cursor:not-allowed;opacity:.5}
+.t .x{flex:1;min-width:0}
+.t.dn .tt{text-decoration:line-through;color:var(--mu)}
+.sh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sh h3{margin:0;font-size:16px;flex:1}
+.chat{display:flex;flex-direction:column;height:min(62vh,560px)}
+.msgs{flex:1;overflow-y:auto;padding:4px 2px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:78%;padding:8px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--bd);align-self:flex-start;word-wrap:break-word;white-space:pre-wrap}
+.m.me{align-self:flex-end;background:var(--prt);border-color:transparent}
+.m small{display:block;color:var(--mu);font-size:11.5px}
+.m img{max-width:100%;max-height:260px;border-radius:8px;margin-top:6px;display:block}
+.cmp{display:flex;gap:8px;margin-top:12px;align-items:center}
+.cmp input[type=text]{flex:1}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{text-align:left;padding:10px 8px;border-top:1px solid var(--bd);font-size:14px}
+th{border:0;color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.empty{text-align:center;padding:36px 16px;color:var(--mu)}
+.modal{position:fixed;inset:0;background:rgba(4,17,34,.65);display:none;place-items:center;z-index:20;padding:16px}
+.modal.on{display:grid}
+.box{background:var(--card);border-radius:14px;padding:22px;width:100%;max-width:440px;max-height:90vh;overflow:auto}
+.box h2{margin:0 0 14px;font-size:18px}
+.f{margin-bottom:12px}
+.f>span{display:block;font-size:13px;color:var(--mu);margin-bottom:4px}
+.ck{display:flex;gap:8px;align-items:center;padding:3px 0}
+.ck input{width:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;z-index:30;font-size:14px}
+.err{color:var(--er);font-size:13px;min-height:18px}
+.auth{max-width:420px;margin:40px auto;border-top:4px solid var(--pr)}
+.pw{display:flex;gap:8px;align-items:stretch}
+.pw input{flex:1}
+@media(max-width:600px){.m{max-width:92%}}
+.pg-top{display:flex;gap:28px;align-items:center;flex-wrap:wrap}.pg-leg{display:grid;gap:8px;font-size:15px}.pg-leg b{margin-left:6px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px}
+.flow{display:flex;align-items:stretch;overflow-x:auto;padding:4px 2px 10px}
+.node{flex:1 0 170px;max-width:240px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.node.done{border-color:var(--c-done);box-shadow:inset 0 3px 0 var(--c-done)}
+.node.cur{border-color:var(--pr);box-shadow:0 0 0 2px var(--pr)}
+.node.up{opacity:.85}
+.node .nh{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.node .nn{width:22px;height:22px;border-radius:50%;background:var(--bd);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.node.done .nn{background:var(--c-done);color:#041122}.node.cur .nn{background:var(--pr);color:#041122}
+.arrow{align-self:center;color:var(--mu);padding:0 8px;font-size:18px}
+.mb{display:grid;grid-template-columns:200px 1fr 230px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--bd)}
+.mn{display:flex;gap:8px;align-items:center;min-width:0}
+.bar2{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--bd);min-width:24px}.bar2 i{display:block;height:100%}
+@media(max-width:700px){.mb{grid-template-columns:1fr}}
+.who a.me{color:inherit;text-decoration:none;display:flex;gap:10px;align-items:center;cursor:pointer;line-height:1.3}.who a.me:hover b{text-decoration:underline}
+.av.big{width:72px;height:72px;font-size:24px}
+.pf-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.ph{margin:0 0 10px;font-size:15px}
+.pr{display:flex;gap:12px;justify-content:space-between;padding:9px 0;border-top:1px solid var(--bd);font-size:14.5px}.pr:first-of-type{border-top:0}
+.pr span{color:var(--mu)}.pr b{font-weight:500;text-align:right;word-break:break-word}.lock{font-style:normal;font-size:11.5px;color:var(--mu)}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="logo" onclick="go('home')"><i>T</i>TeamTrack</div>
+<nav id="mainnav"><button id="n1" onclick="go('home')">Groups</button><button id="n3" onclick="go('invites')">Invites</button><button id="n2" onclick="go('people')">Find people</button></nav><div class="sp"></div>
+<button class="btn s" id="thm" onclick="toggleTheme()" title="Switch light / dark mode" aria-label="Switch light or dark mode"></button>
+<div class="who" id="who"></div></div></header>
+<main id="app"><div class="empty">Loading…</div></main>
+<div class="modal" id="modal"><div class="box" id="box"></div></div><div class="toast" id="toast"></div>
+<script>
+let users=[],projs=[],cur=null,msgs=[],me=+localStorage.getItem('tt_me')||0,view='home',pid=0,pt='proc';
+let meUser=null,invites=[],picked=[],pend=[],found=null,am='login',navHist=[];
+let prof=null,uprof=null,pedit=false,pback='home';
+const pushHist=()=>{const curState={view,pid,pt};const last=navHist[navHist.length-1];if(!last||last.view!=curState.view||last.pid!=curState.pid||last.pt!=curState.pt){navHist.push(curState);if(navHist.length>50)navHist.shift()}};
+const backBtn=()=>`<button class="btn s back" onclick="goBack()" title="Go back to previous tab" aria-label="Go back">← Back</button>`;
+async function goBack(){if(navHist.length){const prev=navHist.pop();view=prev.view;pid=prev.pid;pt=prev.pt}else{view='home';pt='proc'}await reload();sc()}
+const mql=window.matchMedia('(prefers-color-scheme:dark)');
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':mql.matches};
+const syncThemeBtn=()=>{const b=document.getElementById('thm');if(b)b.textContent=isDark()?'☀️ Light':'🌙 Dark'};
+const toggleTheme=()=>{const next=isDark()?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('tt_theme',next);syncThemeBtn()};
+mql.addEventListener('change',()=>{if(!localStorage.getItem('tt_theme'))syncThemeBtn()});
+syncThemeBtn();
+const $=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nm=i=>(users.find(u=>u.id==i)||(cur&&cur.members.find(m=>m.id==i))||{name:'Removed'}).name,ini=n=>n.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase(),av=i=>`<span class="av">${ini(nm(i))}</span>`;
+const today=new Date().toLocaleDateString('en-CA'),pct=(d,t)=>t?Math.round(d/t*100):0;
+const toast=m=>{const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)};
+const openModal=h=>{$('box').innerHTML=h;$('modal').classList.add('on')},closeModal=()=>$('modal').classList.remove('on');$('modal').onclick=e=>{if(e.target.id=='modal')closeModal()};
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('modal').classList.contains('on'))closeModal()});
+async function api(m,u,b,quiet){const o={method:m,headers:{}};if(b instanceof FormData)o.body=b;else if(b){o.headers['Content-Type']='application/json';o.body=JSON.stringify(b)}
+ const r=await fetch('/api'+u,o),j=await r.json().catch(()=>({}));
+ if(r.status==401&&!/^\/auth\/(login|signup|forgot|reset)/.test(u)){meUser=null;render();throw j}
+ if(!r.ok){if(!quiet)toast(j.error||'Something went wrong');throw j}return j}
+const isL=()=>cur&&cur.leader_id==me,isM=()=>cur&&cur.members.some(m=>m.id==me);
+async function loadPend(){pend=isL()?await api('GET',`/projects/${pid}/invites`):[]}
+async function reload(){try{users=await api('GET','/users');invites=await api('GET','/invites');
+ if(view=='proj'){cur=await api('GET','/projects/'+pid);if(pt=='chat')await loadMsgs();if(pt=='team')await loadPend()}else projs=await api('GET','/projects')}
+ catch(e){if(!meUser)return;if(view=='proj'){view='home';return reload()}}render()}
+async function go(v,i){const np=i||pid,npt='proc';if(v!=view||(v=='proj'&&np!=pid)||npt!=pt)pushHist();view=v;pt=npt;if(i)pid=i;await reload()}
+async function loadMsgs(){msgs=isM()?await api('GET',`/projects/${pid}/messages`):[]}
+function render(){const on=!!meUser;$('mainnav').style.display=on?'':'none';
+ if(!on){$('who').innerHTML='';$('app').innerHTML=authView();return}
+ $('n1').className='';$('n2').className='';$('n3').className='';
+ const nb=$({home:'n1',proj:'n1',invites:'n3',people:'n2'}[view]);if(nb)nb.className='on';
+ $('n3').innerHTML='Invites'+(invites.length?` <span class="tag l">${invites.length}</span>`:'');
+ $('who').innerHTML=`<a href="#" class="me" onclick="showProfile();return false" title="Open my profile"><span class="av">${ini(meUser.name)}</span><span>${esc(meUser.name)}<br><b>${esc(meUser.user_code)}</b></span></a><button class="btn s" onclick="pwm()">Password</button><button class="btn s" onclick="logout()">Log out</button>`;
+ $('app').innerHTML=view=='people'?people():view=='invites'?invitesView():view=='profile'&&prof?profileView():view=='uprofile'&&uprof?uprofileView():view=='proj'&&cur?proj():home()}
+/* Home & people */
+function home(){return`<div class="row"><div class="head-l">${navHist.length?backBtn():''}<div><h1>Project groups</h1><p class="sub" style="margin:0">Each group has its own tasks, steps and chat.</p></div></div><div class="sp"></div><button class="btn p" onclick="newp()">+ New group</button></div>
+${projs.length?`<div class="grid">${projs.map(p=>`<div class="card h" onclick="go('proj',${p.id})"><b style="font-size:16px">${esc(p.name)}</b><p class="note" style="margin:4px 0 12px">${esc(p.description||'No description')}</p><div class="row" style="margin:0 0 10px"><div class="prog"><b style="width:${pct(p.done,p.total)}%"></b></div><span class="note">${pct(p.done,p.total)}%</span></div><div class="note">Leader: ${esc(nm(p.leader_id))} · ${p.members} members · ${p.total} tasks</div></div>`).join('')}</div>`:`<div class="card empty">No groups yet. Create your first project group.</div>`}`}
+function people(){return`<div class="row"><div class="head-l">${backBtn()}<div><h1>Find people</h1><p class="sub" style="margin:0">Search by exact email or user ID. Your own user ID is <b>${esc(meUser.user_code)}</b>. Share it so teammates can find you.</p></div></div></div>
+<div class="card"><div class="cmp" style="margin:0"><input type="text" id="sq" placeholder="Email or user ID, e.g. TT-4K7Q2M" onkeydown="if(event.key=='Enter')srch('page')"><button class="btn p" onclick="srch('page')">Search</button></div><div id="sr" style="margin-top:12px"></div></div>`}
+function newp(){picked=[];openModal(`<h2>New project group</h2><div class="f"><span>Project name</span><input type="text" id="a1"></div><div class="f"><span>Description (optional)</span><input type="text" id="a2"></div><div class="f"><span>Invite members (search by email or user ID)</span><div class="cmp" style="margin:0"><input type="text" id="sq" placeholder="email or TT-XXXXXX" onkeydown="if(event.key=='Enter')srch('new')"><button class="btn" onclick="srch('new')">Search</button></div><div id="sr" style="margin-top:8px"></div><div id="pk" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><span class="note">No one added yet</span></div></div><p class="note">You will be the group leader. Invited people join after they accept.</p><div class="err" id="er"></div><div class="row" style="margin:0"><button class="btn p" onclick="createp()">Create group</button><button class="btn" onclick="closeModal()">Cancel</button></div>`)}
+async function createp(){const name=$('a1').value.trim();if(!name){$('er').textContent='Please enter a project name.';return}
+ await api('POST','/projects',{name,description:$('a2').value,member_ids:picked.map(p=>p.id)});closeModal();toast(picked.length?'Group created, invites sent':'Group created');reload()}
+async function srch(ctx){const s=$('sq').value.trim();if(!s)return;const o=$('sr');
+ try{found=await api('GET','/users/search?q='+encodeURIComponent(s),null,true)}catch(e){found=null;o.innerHTML='<div class="note">No user found. Check the email or user ID.</div>';return}
+ const f=found;o.innerHTML=`<div class="t" style="border:0;padding:4px 0"><span class="av">${ini(f.name)}</span><div class="x"><b>${esc(f.name)}</b><div class="note">${esc(f.user_code)}</div></div>${f.id==me?'<span class="note">That is you</span>':ctx=='new'?'<button class="btn s p" onclick="pick()">Add</button>':ctx=='team'?'<button class="btn s p" onclick="inv()">Send invite</button>':''}</div>`}
+function pick(){if(!picked.some(p=>p.id==found.id))picked.push(found);paintPick();$('sr').innerHTML='';$('sq').value=''}
+function unpick(id){picked=picked.filter(p=>p.id!=id);paintPick()}
+function paintPick(){$('pk').innerHTML=picked.map(p=>`<span class="tag">${esc(p.name)} (${esc(p.user_code)}) <a href="#" onclick="unpick(${p.id});return false">✕</a></span>`).join(' ')||'<span class="note">No one added yet</span>'}
+async function inv(){await api('POST',`/projects/${pid}/invites`,{user_id:found.id});toast('Invite sent');reload()}
+/* Project */
+function proj(){const p=cur,ld=isL(),d=p.tasks.filter(t=>t.done).length;
+return`<div class="row"><div class="head-l">${backBtn()}<div><h1>${esc(p.name)}</h1><p class="sub" style="margin:0">${esc(p.description)}</p></div></div><div class="sp"></div><span class="tag ${ld?'ok':''}">${ld?'You are the leader':'Leader: '+esc(nm(p.leader_id))}</span>${ld?`<button class="btn s r" onclick="delpAsk()">Delete</button>`:''}</div>
+<div class="row"><div class="prog"><b style="width:${pct(d,p.tasks.length)}%"></b></div><span class="note">${pct(d,p.tasks.length)}% complete</span></div>
+<div class="tabs"><button class="${pt=='proc'?'on':''}" onclick="tab('proc')">Process</button><button class="${pt=='prog'?'on':''}" onclick="tab('prog')">Progress</button><button class="${pt=='team'?'on':''}" onclick="tab('team')">Team</button><button class="${pt=='chat'?'on':''}" onclick="tab('chat')">Chat</button></div>
+${pt=='team'?team(p):pt=='chat'?chat(p):pt=='prog'?progTab(p):proc(p)}`}
+async function tab(t){if(t==pt)return;pushHist();pt=t;if(t=='chat')await loadMsgs();if(t=='team')await loadPend();render();sc()}
+function proc(p){const ld=isL();let cur_=-1;
+const info=p.steps.map((s,i)=>{const ts=p.tasks.filter(t=>t.step_id==s.id),dn=ts.length&&ts.every(t=>t.done);if(!dn&&cur_<0)cur_=i;return{s,ts,dn}});
+return`<div class="stepper">${info.map((x,i)=>`<div class="st ${x.dn?'d':i==cur_?'c':''}"><i>${x.dn?'✓':i+1}</i>${esc(x.s.title)}</div>`).join('')}</div>
+${info.map((x,i)=>`<div class="card"><div class="sh"><h3>Step ${i+1}: ${esc(x.s.title)}</h3><span class="tag ${x.dn?'ok':''}">${x.ts.filter(t=>t.done).length}/${x.ts.length} done</span>${ld?`<button class="btn s" onclick="taskm(0,${x.s.id})">+ Task</button><button class="btn s" onclick="rens(${x.s.id})">Rename</button><button class="btn s r" onclick="dels(${x.s.id})">✕</button>`:''}</div>
+${x.ts.map(t=>{const can=isM()&&(t.assignee_id==me||ld);return`<div class="t ${t.done?'dn':''}"><input type="checkbox" ${t.done?'checked':''} ${can?'':'disabled'} title="${can?'Mark done':'Only the assignee or leader can tick this'}" onchange="tg(${t.id},this.checked)"><div class="x"><div class="tt">${esc(t.title)}</div><div class="note">${t.due_date?'Due '+t.due_date:'No due date'}</div></div>${t.due_date&&!t.done&&t.due_date<today?'<span class="tag l">Overdue</span>':''}${av(t.assignee_id)}<span class="note">${esc(nm(t.assignee_id).split(' ')[0])}</span>${ld?`<button class="btn s" onclick="taskm(${t.id})">Edit</button><button class="btn s r" onclick="delt(${t.id})">✕</button>`:''}</div>`}).join('')||'<div class="note" style="padding:8px 0">No tasks in this step yet.</div>'}</div>`).join('')}
+${ld?`<button class="btn" onclick="adds()">+ Add step</button>`:`<p class="note">Only the group leader can add or edit tasks. Tick your own tasks when they are finished.</p>`}`}
+async function tg(id,v){await api('PATCH',`/tasks/${id}/done`,{done:v}).catch(()=>{});reload()}
+function taskm(id,sid){const p=cur,t=id?p.tasks.find(t=>t.id==id):{step_id:sid,assignee_id:p.members[0].id,title:'',due_date:''};
+openModal(`<h2>${id?'Edit task':'New task'}</h2><div class="f"><span>Task</span><input type="text" id="b1" value="${esc(t.title)}"></div><div class="f"><span>Assign to</span><select id="b2" style="width:100%">${id?'':'<option value="all">Everyone in the group</option>'}${p.members.map(m=>`<option value="${m.id}" ${m.id==t.assignee_id?'selected':''}>${esc(m.name)}</option>`).join('')}</select></div><div class="f"><span>Step</span><select id="b3" style="width:100%">${p.steps.map(s=>`<option value="${s.id}" ${s.id==t.step_id?'selected':''}>${esc(s.title)}</option>`).join('')}</select></div><div class="f"><span>Due date</span><input type="date" id="b4" value="${t.due_date||''}"></div><div class="err" id="er"></div><div class="row" style="margin:0"><button class="btn p" onclick="savet(${id||0})">Save</button><button class="btn" onclick="closeModal()">Cancel</button></div>`)}
+async function savet(id){const title=$('b1').value.trim(),a=$('b2').value,step_id=+$('b3').value,due_date=$('b4').value||null;if(!title){$('er').textContent='Please enter a task title.';return}
+ if(id)await api('PUT','/tasks/'+id,{title,assignee_id:+a,step_id,due_date});else await api('POST',`/projects/${pid}/tasks`,{title,assignee_id:a,step_id,due_date});closeModal();reload()}
+async function delt(id){await api('DELETE','/tasks/'+id);reload()}
+function adds(){openModal(`<h2>Add step</h2><div class="f"><input type="text" id="b1" placeholder="e.g. Testing" onkeydown="if(event.key=='Enter')stepOk()"></div><div class="row" style="margin:0"><button class="btn p" onclick="stepOk()">Add</button><button class="btn" onclick="closeModal()">Cancel</button></div>`)}
+async function stepOk(){await api('POST',`/projects/${pid}/steps`,{title:$('b1').value});closeModal();reload()}
+function rens(id){const s=cur.steps.find(s=>s.id==id);openModal(`<h2>Rename step</h2><div class="f"><input type="text" id="b1" value="${esc(s.title)}" onkeydown="if(event.key=='Enter')renOk(${id})"></div><div class="row" style="margin:0"><button class="btn p" onclick="renOk(${id})">Save</button><button class="btn" onclick="closeModal()">Cancel</button></div>`)}
+async function renOk(id){await api('PUT','/steps/'+id,{title:$('b1').value});closeModal();reload()}
+async function dels(id){await api('DELETE','/steps/'+id);reload()}
+function delpAsk(){openModal(`<h2>Delete this group?</h2><p class="note">All tasks, chat and files will be deleted.</p><div class="row" style="margin:0"><button class="btn r" onclick="delp()">Delete</button><button class="btn" onclick="closeModal()">Cancel</button></div>`)}
+async function delp(){const delId=pid;await api('DELETE','/projects/'+delId);navHist=navHist.filter(h=>!(h.view=='proj'&&h.pid==delId));closeModal();toast('Group deleted');view='home';pt='proc';await reload()}
+function team(p){const tot=p.tasks.filter(t=>t.done).length;
+return`<div class="card tw"><table><tr><th>Member</th><th>Assigned</th><th>Done</th><th>Progress</th><th>Share of work</th><th></th></tr>${p.members.map(m=>{const ts=p.tasks.filter(t=>t.assignee_id==m.id),d=ts.filter(t=>t.done).length;
+return`<tr><td>${av(m.id)} <a href="#" onclick="showProfile(${m.id});return false">${esc(m.name)}</a> ${m.id==p.leader_id?'<span class="tag">Leader</span>':''}</td><td>${ts.length}</td><td>${d}</td><td><div class="prog"><b style="width:${pct(d,ts.length)}%"></b></div></td><td>${pct(d,tot)}%</td><td>${isL()&&m.id!=p.leader_id?`<button class="btn s r" onclick="rm(${m.id})">Remove</button>`:''}</td></tr>`}).join('')}</table></div>
+${isL()?`<div class="card"><div class="f"><span>Invite someone (email or user ID)</span><div class="cmp" style="margin:0"><input type="text" id="sq" placeholder="email or TT-XXXXXX" onkeydown="if(event.key=='Enter')srch('team')"><button class="btn" onclick="srch('team')">Search</button></div><div id="sr" style="margin-top:8px"></div></div>${pend.length?`<div class="note">Waiting to accept: ${pend.map(x=>esc(x.name)+' ('+esc(x.user_code)+')').join(', ')}</div>`:''}</div>`:''}`}
+async function rm(m){await api('DELETE',`/projects/${pid}/members/${m}`);reload()}
+/* Chat */
+const tm=s=>new Date(s).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+function msgHtml(){return msgs.map(m=>`<div class="m ${m.user_id==me?'me':''}"><small>${esc(nm(m.user_id))} · ${tm(m.created_at)}</small>${esc(m.body)}${m.file_name?(/^image\/(png|jpeg|gif|webp)$/.test(m.file_type)?`<a href="/api/files/${m.id}" target="_blank"><img src="/api/files/${m.id}" alt="${esc(m.file_name)}"></a>`:`<div style="margin-top:6px"><a class="tag" href="/api/files/${m.id}">📎 ${esc(m.file_name)} · ${Math.max(1,Math.ceil(m.file_size/1024))} KB</a></div>`):''}</div>`).join('')||'<div class="empty">No messages yet. Say hello to your team!</div>'}
+function chat(){return`<div class="card chat"><div class="msgs" id="msgs">${msgHtml()}</div>${isM()?`<div class="cmp"><label class="btn" style="cursor:pointer" title="Send a file (max 10 MB)">📎<input type="file" hidden onchange="sf(this)"></label><input type="text" id="ci" placeholder="Message this group…" onkeydown="if(event.key=='Enter')sm()"><button class="btn p" onclick="sm()">Send</button></div>`:`<p class="note">Only group members can chat.</p>`}</div>`}
+function sc(){const e=$('msgs');if(e)e.scrollTop=e.scrollHeight}
+function paint(){const e=$('msgs');if(!e)return;const b=e.scrollHeight-e.scrollTop-e.clientHeight<80;e.innerHTML=msgHtml();if(b)sc()}
+async function pull(quiet){const last=msgs.length?msgs[msgs.length-1].id:0,n=await api('GET',`/projects/${pid}/messages?after=${last}`,null,quiet);if(n.length){msgs.push(...n);paint();sc()}}
+async function sm(file){const i=$('ci'),text=i?i.value.trim():'';if(!text&&!file)return;const fd=new FormData();fd.append('text',text);if(file)fd.append('file',file);
+ await api('POST',`/projects/${pid}/messages`,fd);if(i){i.value='';i.focus()}await pull()}
+function sf(el){const f=el.files[0];if(f)sm(f);el.value=''}
+/* Invites */
+function invitesView(){return`<div class="row"><div class="head-l">${backBtn()}<div><h1>Group invites</h1><p class="sub" style="margin:0">Accept an invite to join a group and see its tasks and chat.</p></div></div></div>${invites.length?invites.map(i=>`<div class="card"><div class="sh"><div style="flex:1"><b>${esc(i.project_name)}</b><div class="note">Invited by ${esc(i.invited_by_name)}${i.description?' · '+esc(i.description):''}</div></div><button class="btn s p" onclick="ans(${i.id},'accept')">Accept</button><button class="btn s r" onclick="ans(${i.id},'decline')">Decline</button></div></div>`).join(''):'<div class="card empty">No pending invites.</div>'}`}
+async function ans(id,a){await api('POST',`/invites/${id}/${a}`,{});toast(a=='accept'?'You joined the group':'Invite declined');reload()}
+/* Login, sign up, forgot and reset password */
+const PW=p=>p.length>=6&&/[A-Z]/.test(p)&&/[0-9]/.test(p)&&/[^A-Za-z0-9]/.test(p),PWM='Password needs 6+ characters, one capital letter, one number and one special character.';
+function setAm(m){am=m;render()}
+function tp(id,b){const i=$(id);i.type=i.type=='password'?'text':'password';b.textContent=i.type=='password'?'Show':'Hide'}
+function authView(){const T={login:'Welcome back',signup:'Create your account',forgot:'Forgot password',reset:'Reset password'}[am];
+return`<div class="auth card"><div class="head-l" style="margin-bottom:4px">${am!='login'?`<button class="btn s back" onclick="setAm('${am=='reset'?'forgot':'login'}')" title="Go back" aria-label="Go back">←</button>`:''}<h1>${T}</h1></div><p class="sub">${{login:'Log in with your email or your TeamTrack user ID.',signup:'Your unique user ID is created automatically.',forgot:'We will email you a 6-digit code.',reset:'Enter the code from your email and a new password.'}[am]}</p>
+${am=='signup'?'<div class="f"><span>Full name</span><input type="text" id="x1" autocomplete="name"></div>':''}
+<div class="f"><span>${am=='login'?'Email or user ID':'Email'}</span><input type="text" id="x2" autocomplete="username" onkeydown="if(event.key=='Enter')authGo()"></div>
+${am=='reset'?'<div class="f"><span>6-digit code</span><input type="text" id="x4" inputmode="numeric"></div>':''}
+${am!='forgot'?`<div class="f"><span>${am=='reset'?'New password':'Password'}</span><div class="pw"><input type="password" id="x3" autocomplete="${am=='login'?'current-password':'new-password'}" onkeydown="if(event.key=='Enter')authGo()"><button type="button" class="btn s" onclick="tp('x3',this)">Show</button></div>${am!='login'?'<div class="note">6+ characters with one capital letter, one number and one special character.</div>':''}</div>`:''}
+<div class="err" id="er"></div>
+<button class="btn p" style="width:100%" onclick="authGo()">${{login:'Log in',signup:'Create account',forgot:'Send code',reset:'Set new password'}[am]}</button>
+<p class="note" style="margin-top:14px;text-align:center">${am=='login'?`New here? <a href="#" onclick="setAm('signup');return false">Sign up</a> · <a href="#" onclick="setAm('forgot');return false">Forgot password?</a>`:`<a href="#" onclick="setAm('login');return false">Back to log in</a>`}</p></div>`}
+async function authGo(){const v=i=>$(i)?$(i).value.trim():'',pw=$('x3')?$('x3').value:'',er=$('er');er.textContent='';
+ try{
+  if(am=='signup'){if(v('x1').length<2)return er.textContent='Please enter your full name.';if(!PW(pw))return er.textContent=PWM;meUser=await api('POST','/auth/signup',{name:v('x1'),email:v('x2'),password:pw},1);enter()}
+  else if(am=='login'){meUser=await api('POST','/auth/login',{identifier:v('x2'),password:pw},1);enter()}
+  else if(am=='forgot'){await api('POST','/auth/forgot',{email:v('x2')},1);toast('If that email exists, a code was sent');am='reset';render()}
+  else{if(!PW(pw))return er.textContent=PWM;await api('POST','/auth/reset',{email:v('x2'),code:v('x4'),password:pw},1);toast('Password updated. Please log in.');am='login';render()}
+ }catch(e){er.textContent=e.error||'Something went wrong'}}
+function enter(){me=meUser.id;view='home';pt='proc';navHist=[];reload()}
+async function logout(){await api('POST','/auth/logout',{},1).catch(()=>{});meUser=null;cur=null;view='home';pt='proc';navHist=[];am='login';render()}
+function pwm(){openModal(`<h2>Change password</h2><div class="f"><span>Current password</span><input type="password" id="p1"></div><div class="f"><span>New password</span><input type="password" id="p2"><div class="note">6+ characters with one capital letter, one number and one special character.</div></div><div class="err" id="er"></div><div class="row" style="margin:0"><button class="btn p" onclick="pwSave()">Update</button><button class="btn" onclick="closeModal()">Cancel</button></div>`)}
+async function pwSave(){if(!PW($('p2').value)){$('er').textContent=PWM;return}try{await api('POST','/auth/password',{current:$('p1').value,password:$('p2').value},1);closeModal();toast('Password changed')}catch(e){$('er').textContent=e.error||''}}
+/* ===== Project progress diagram ===== */
+const wp=(a,b)=>b?a/b*100:0;
+function ring(d,o,n,P){const T=d+o+n||1,r=52,C=2*Math.PI*r;let off=0;
+ const seg=(v,c)=>{const l=v/T*C,s=v?`<circle cx="70" cy="70" r="${r}" fill="none" style="stroke:${c}" stroke-width="16" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`:'';off+=l;return s};
+ return`<svg viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="${P}% complete"><circle cx="70" cy="70" r="${r}" fill="none" style="stroke:var(--bd)" stroke-width="16"/>${seg(d,'var(--c-done)')}${seg(o,'var(--c-over)')}${seg(n,'var(--c-open)')}<text x="70" y="68" text-anchor="middle" style="fill:var(--tx);font:700 26px system-ui">${P}%</text><text x="70" y="88" text-anchor="middle" style="fill:var(--mu);font:12px system-ui">complete</text></svg>`}
+
+function flowDiagram(p){let cur_=-1;
+ const nodes=p.steps.map((s,i)=>{const ts=p.tasks.filter(t=>t.step_id==s.id),d=ts.filter(t=>t.done).length,o=ts.filter(t=>!t.done&&t.due_date&&t.due_date<today).length,full=ts.length>0&&d==ts.length;
+  if(ts.length&&!full&&cur_<0)cur_=i;return{s,ts,d,o,full}});
+ return nodes.map((n,i)=>{const st=n.full?'done':i==cur_?'cur':'up';
+  return`${i?'<div class="arrow">➜</div>':''}<div class="node ${st}"><div class="nh"><span class="nn">${n.full?'✓':i+1}</span><b>${esc(n.s.title)}</b></div><div class="prog"><b style="width:${wp(n.d,n.ts.length)}%"></b></div><div class="note" style="margin-top:6px">${n.d}/${n.ts.length} tasks · ${Math.round(wp(n.d,n.ts.length))}%</div><div style="margin-top:6px">${n.full?'<span class="tag ok">✓ Complete</span>':!n.ts.length?'<span class="note">No tasks yet</span>':i==cur_?'<span class="tag">In progress</span>':'<span class="note">Upcoming</span>'}${n.o?` <span class="tag l">${n.o} overdue</span>`:''}</div></div>`}).join('')}
+
+function memberBars(p){const rows=p.members.map(m=>{const ts=p.tasks.filter(t=>t.assignee_id==m.id),d=ts.filter(t=>t.done).length,o=ts.filter(t=>!t.done&&t.due_date&&t.due_date<today).length;return{m,n:ts.length,d,o,r:ts.length-d-o}}),
+ mx=Math.max(1,...rows.map(r=>r.n)),tot=p.tasks.filter(t=>t.done).length;
+ return rows.map(r=>`<div class="mb"><div class="mn">${av(r.m.id)}<span>${esc(r.m.name)}</span>${r.m.id==p.leader_id?'<span class="tag">Leader</span>':''}</div><div><div class="bar2" style="width:${wp(r.n,mx)}%" title="${r.d} done, ${r.o} overdue, ${r.r} open"><i style="width:${wp(r.d,r.n)}%;background:var(--c-done)"></i><i style="width:${wp(r.o,r.n)}%;background:var(--c-over)"></i><i style="width:${wp(r.r,r.n)}%;background:var(--c-open)"></i></div></div><div class="note">${r.d}/${r.n} done · ${Math.round(wp(r.d,tot))}% of team's finished work</div></div>`).join('')}
+
+function timeline(p){const dated=p.tasks.filter(t=>t.due_date);
+ if(!dated.length)return'<div class="note">Add due dates to tasks to see the timeline.</div>';
+ const D=s=>new Date(s).getTime(),DAY=864e5,tdy=D(today),ds=dated.map(t=>D(t.due_date));
+ let a=Math.min(tdy,...ds),b=Math.max(tdy,...ds);if(b-a<6*DAY){a-=3*DAY;b+=3*DAY}else{a-=DAY;b+=DAY}
+ const L=140,W=720,R=24,top=26,rowH=40,H=top+p.steps.length*rowH+20,x=ms=>L+(ms-a)/(b-a)*(W-L-R);
+ let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:600px;display:block" role="img" aria-label="Task deadline timeline">`;
+ for(let i=0;i<=5;i++){const ms=a+(b-a)*i/5,xx=x(ms);s+=`<line x1="${xx}" y1="${top-6}" x2="${xx}" y2="${H-18}" style="stroke:var(--bd)"/><text x="${xx}" y="14" text-anchor="middle" style="fill:var(--mu);font:11px system-ui">${new Date(ms).toLocaleDateString([],{day:'numeric',month:'short',timeZone:'UTC'})}</text>`}
+ p.steps.forEach((st,i)=>{const y=top+i*rowH+rowH/2,by={};
+  s+=`<text x="8" y="${y+4}" style="fill:var(--tx);font:600 12px system-ui">${esc(st.title.length>16?st.title.slice(0,15)+'…':st.title)}</text><line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" style="stroke:var(--bd)" stroke-dasharray="2 4"/>`;
+  dated.filter(t=>t.step_id==st.id).forEach(t=>(by[t.due_date]=by[t.due_date]||[]).push(t));
+  Object.keys(by).forEach(d=>by[d].forEach((t,k,arr)=>{const cx=x(D(d))+(k-(arr.length-1)/2)*15,c=t.done?'var(--c-done)':t.due_date<today?'var(--c-over)':'var(--c-open)';
+   s+=`<circle cx="${cx}" cy="${y}" r="7" style="fill:${c};stroke:var(--card)" stroke-width="2"><title>${esc(t.title)} · ${esc(nm(t.assignee_id))} · due ${t.due_date}${t.done?' (done)':''}</title></circle>`}))});
+ s+=`<line x1="${x(tdy)}" y1="${top-6}" x2="${x(tdy)}" y2="${H-18}" style="stroke:var(--er)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${x(tdy)}" y="${H-4}" text-anchor="middle" style="fill:var(--er);font:600 11px system-ui">Today</text></svg>`;
+ return s}
+
+function progTab(p){const T=p.tasks,od=t=>!t.done&&t.due_date&&t.due_date<today,byDate=(a,b)=>a.due_date<b.due_date?-1:1;
+ if(!T.length)return`<div class="card empty">No tasks yet. Once the leader adds tasks, the progress diagram appears here.</div>`;
+ const done=T.filter(t=>t.done).length,over=T.filter(od).length,open_=T.length-done-over,P=Math.round(wp(done,T.length)),
+  stepsDone=p.steps.filter(s=>{const ts=T.filter(t=>t.step_id==s.id);return ts.length&&ts.every(t=>t.done)}).length,
+  und=T.filter(t=>!t.due_date).length,
+  attn=[...T.filter(od).sort(byDate),...T.filter(t=>!t.done&&t.due_date&&t.due_date>=today).sort(byDate).slice(0,5)],
+  when=d=>{const n=Math.round((new Date(d)-new Date(today))/864e5);return n<0?Math.abs(n)+' day'+(n<-1?'s':'')+' overdue':n==0?'due today':n==1?'due tomorrow':'in '+n+' days'};
+ return`<div class="card"><div class="pg-top">${ring(done,over,open_,P)}<div class="pg-leg">
+ <div><i class="dot" style="background:var(--c-done)"></i>Done<b>${done}</b></div>
+ <div><i class="dot" style="background:var(--c-open)"></i>Open<b>${open_}</b></div>
+ <div><i class="dot" style="background:var(--c-over)"></i>Overdue<b>${over}</b></div>
+ <div class="note" style="margin-top:4px">${stepsDone} of ${p.steps.length} steps complete · ${p.members.length} members · ${T.length} tasks</div></div></div></div>
+<div class="card"><div class="sh"><h3>Project flow</h3></div><div class="flow">${flowDiagram(p)}</div></div>
+<div class="card"><div class="sh"><h3>Who did what</h3></div>${memberBars(p)}<div class="note" style="margin-top:8px"><i class="dot" style="background:var(--c-done)"></i>Done <i class="dot" style="background:var(--c-over);margin-left:12px"></i>Overdue <i class="dot" style="background:var(--c-open);margin-left:12px"></i>Open</div></div>
+<div class="card"><div class="sh"><h3>Deadline timeline</h3></div><div class="tw">${timeline(p)}</div><div class="note" style="margin-top:8px"><i class="dot" style="background:var(--c-done)"></i>Done <i class="dot" style="background:var(--c-over);margin-left:12px"></i>Overdue <i class="dot" style="background:var(--c-open);margin-left:12px"></i>Open${und?` · ${und} task${und>1?'s':''} without a due date not shown`:''}</div></div>
+<div class="card"><div class="sh"><h3>Needs attention</h3></div>${attn.length?attn.map(t=>`<div class="t"><div class="x"><div class="tt">${esc(t.title)}</div><div class="note">${esc(nm(t.assignee_id))} · ${esc((p.steps.find(s=>s.id==t.step_id)||{}).title||'')}</div></div><span class="tag ${od(t)?'l':''}">${when(t.due_date)}</span></div>`).join(''):'<div class="note" style="padding:6px 0">Nothing overdue or due soon. 🎉</div>'}</div>`}
+
+/* ===== Profile ===== */
+const prow=(l,v,priv)=>`<div class="pr"><span>${l}${priv?' <em class="lock">🔒 only you</em>':''}</span><b>${v?esc(v):'<i class="note">Not added</i>'}</b></div>`;
+const plink=(l,v)=>`<div class="pr"><span>${l}</span><b>${v&&/^https?:\/\//i.test(v)?`<a href="${esc(v)}" target="_blank" rel="noopener noreferrer">${esc(v)}</a>`:'<i class="note">Not added</i>'}</b></div>`;
+const skillTags=s=>(s||'').split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join(' ')||'<span class="note">No skills added</span>';
+const pdone=p=>Math.round(['college','course','year','enrollment_no','age','phone','city','skills','about','github','linkedin'].filter(k=>p[k]).length/11*100);
+
+async function showProfile(id){const next=(!id||id==me)?'profile':'uprofile';
+ if(view!='profile'&&view!='uprofile'){pback=view;pushHist()}else if(next!=view)pushHist();
+ try{if(next=='profile'){prof=await api('GET','/profile/me');pedit=false;view='profile'}else{uprof=await api('GET','/profile/'+id);view='uprofile'}render();scrollTo(0,0)}catch(e){}}
+
+function profileView(){const p=prof,c=pdone(p);if(pedit)return profileForm(p);
+ return`<div class="row"><div class="head-l">${backBtn()}<div><h1>My profile</h1><p class="sub" style="margin:0">Your details help teammates and faculty know who you are.</p></div></div><div class="sp"></div><button class="btn p" onclick="pedit=true;render()">Edit profile</button></div>
+ <div class="card"><div class="pf-head"><span class="av big">${ini(p.name)}</span><div><h2 style="margin:0">${esc(p.name)}</h2><div class="note">${esc(p.email)}</div><div style="margin-top:6px"><span class="tag" title="Share this ID so teammates can find you">${esc(p.user_code)}</span></div></div></div>
+ <div class="row" style="margin:14px 0 0"><div class="prog"><b style="width:${c}%"></b></div><span class="note">Profile ${c}% complete</span></div></div>
+ <div class="card"><h3 class="ph">About</h3><p style="margin:0;white-space:pre-wrap">${p.about?esc(p.about):'<span class="note">Tell your team a little about yourself.</span>'}</p></div>
+ <div class="card"><h3 class="ph">Education</h3>${prow('College / University',p.college)}${prow('Course / Branch',p.course)}${prow('Year / Semester',p.year)}${prow('Enrollment / Roll no.',p.enrollment_no,1)}</div>
+ <div class="card"><h3 class="ph">Personal &amp; contact</h3>${prow('Age',p.age,1)}${prow('Phone',p.phone,1)}${prow('City',p.city)}</div>
+ <div class="card"><h3 class="ph">Skills &amp; links</h3><div style="margin-bottom:10px">${skillTags(p.skills)}</div>${plink('GitHub',p.github)}${plink('LinkedIn',p.linkedin)}</div>`}
+
+function profileForm(p){const f=(k,l,ph,ex)=>`<div class="f"><span>${l}</span><input type="text" id="pf_${k}" value="${esc(p[k]==null?'':p[k])}" placeholder="${ph||''}" ${ex||''}></div>`;
+ return`<div class="row"><div class="head-l"><button class="btn s back" onclick="pedit=false;render()" title="Back to profile" aria-label="Back to profile">← Back</button><div><h1>Edit profile</h1><p class="sub" style="margin:0">Fields marked 🔒 are visible only to you.</p></div></div></div><div class="card">
+ ${f('name','Full name')}
+ <div class="f"><span>About you</span><textarea id="pf_about" rows="3" maxlength="500" placeholder="A short intro, your interests, what you enjoy building…">${esc(p.about)}</textarea></div>
+ ${f('college','College / University','e.g. ITM SLS Baroda University')}${f('course','Course / Branch','e.g. B.Tech CSE')}${f('year','Year / Semester','e.g. 3rd year, Sem 6')}
+ ${f('enrollment_no','🔒 Enrollment / Roll no.')}${f('age','🔒 Age','','inputmode="numeric"')}${f('phone','🔒 Phone','+91 …')}${f('city','City')}
+ ${f('skills','Skills (comma separated)','e.g. React, Node.js, UI design')}${f('github','GitHub link','https://github.com/username')}${f('linkedin','LinkedIn link','https://www.linkedin.com/in/username')}
+ <div class="err" id="er"></div><div class="row" style="margin:0"><button class="btn p" onclick="psave()">Save changes</button><button class="btn" onclick="pedit=false;render()">Cancel</button></div></div>`}
+async function psave(){const b={};['name','about','college','course','year','enrollment_no','age','phone','city','skills','github','linkedin'].forEach(k=>b[k]=$('pf_'+k).value.trim());
+ try{prof=await api('PUT','/profile/me',b,1)}catch(e){$('er').textContent=e.error||'Could not save';return}
+ meUser.name=prof.name;pedit=false;toast('Profile saved');reload()}
+
+function uprofileView(){const p=uprof;
+ return`<div class="row">${backBtn()}</div>
+ <div class="card"><div class="pf-head"><span class="av big">${ini(p.name)}</span><div><h2 style="margin:0">${esc(p.name)}</h2><div style="margin-top:6px"><span class="tag">${esc(p.user_code)}</span></div>${p.common&&p.common.length?`<div class="note" style="margin-top:8px">Groups in common: ${p.common.map(esc).join(', ')}</div>`:''}</div></div></div>
+ <div class="card"><h3 class="ph">About</h3><p style="margin:0;white-space:pre-wrap">${p.about?esc(p.about):'<span class="note">Nothing added yet.</span>'}</p></div>
+ <div class="card"><h3 class="ph">Education</h3>${prow('College / University',p.college)}${prow('Course / Branch',p.course)}${prow('Year / Semester',p.year)}${prow('City',p.city)}</div>
+ <div class="card"><h3 class="ph">Skills &amp; links</h3><div style="margin-bottom:10px">${skillTags(p.skills)}</div>${plink('GitHub',p.github)}${plink('LinkedIn',p.linkedin)}</div>`}
+
+/* Live updates: chat every 3s, tasks every 8s */
+setInterval(()=>{if(view=='proj'&&pt=='chat'&&isM())pull(true).catch(()=>{})},3000);
+setInterval(async()=>{const busy=$('modal').classList.contains('on')||(pt=='team'&&(($('sq')&&$('sq').value)||($('sr')&&$('sr').innerHTML)));if(view=='proj'&&pt!='chat'&&!busy){try{cur=await api('GET','/projects/'+pid,null,true);render()}catch(e){}}},8000);
+(async()=>{try{meUser=await api('GET','/auth/me',null,true);me=meUser.id;await reload()}catch(e){render()}})();
+</script>
+</body>
+</html>
